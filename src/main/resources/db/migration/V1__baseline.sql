@@ -51,9 +51,13 @@ CREATE TABLE IF NOT EXISTS restaurant_translation (
     restaurant_id   BIGINT          NOT NULL REFERENCES restaurant(id),
     language        VARCHAR(50)     NOT NULL,
     name            VARCHAR(255)    NOT NULL,
-    description     TEXT,
-    UNIQUE (restaurant_id, language)
+    description     TEXT
+--     UNIQUE (restaurant_id, language)
     );
+
+CREATE UNIQUE INDEX uidx_rest_translation
+ON restaurant_translation (restaurant_id, language)
+WHERE deleted = false;
 
 -- Restaurant table
 CREATE TABLE IF NOT EXISTS restaurant_table (
@@ -66,9 +70,13 @@ CREATE TABLE IF NOT EXISTS restaurant_table (
     min_capacity    INT             NOT NULL,
     max_capacity    INT             NOT NULL,
     zone            VARCHAR(50)     NOT NULL,
-    active          BOOLEAN         NOT NULL DEFAULT TRUE,
-    UNIQUE (restaurant_id, table_number)
+    active          BOOLEAN         NOT NULL DEFAULT TRUE
+--     UNIQUE (restaurant_id, table_number)
     );
+
+CREATE UNIQUE INDEX uidx_rest_table
+ON restaurant_table (restaurant_id, table_number)
+WHERE deleted = false;
 
 -- Operating hour
 CREATE TABLE IF NOT EXISTS operating_hour (
@@ -80,9 +88,13 @@ CREATE TABLE IF NOT EXISTS operating_hour (
     day_of_week     VARCHAR(50)     NOT NULL,
     open_time       TIME            NOT NULL,
     close_time      TIME            NOT NULL,
-    closed          BOOLEAN         NOT NULL DEFAULT FALSE,
-    UNIQUE (restaurant_id, day_of_week)
+    closed          BOOLEAN         NOT NULL DEFAULT FALSE
+--     UNIQUE (restaurant_id, day_of_week)
     );
+
+CREATE UNIQUE INDEX uidx_operating_hour
+ON operating_hour (restaurant_id, day_of_week)
+WHERE deleted = false;
 
 -- Blocked date
 CREATE TABLE IF NOT EXISTS blocked_date (
@@ -92,9 +104,13 @@ CREATE TABLE IF NOT EXISTS blocked_date (
     deleted         BOOLEAN         NOT NULL DEFAULT FALSE,
     restaurant_id   BIGINT          NOT NULL REFERENCES restaurant(id),
     blocked_date    DATE            NOT NULL,
-    reason          VARCHAR(255),
-    UNIQUE (restaurant_id, blocked_date)
+    reason          VARCHAR(255)
+--     UNIQUE (restaurant_id, blocked_date)
     );
+
+CREATE UNIQUE INDEX uidx_blocked_date
+ON blocked_date (restaurant_id, blocked_date)
+WHERE deleted = false;
 
 -- Reservation rule
 CREATE TABLE IF NOT EXISTS reservation_rule (
@@ -139,9 +155,13 @@ CREATE TABLE IF NOT EXISTS review (
     reservation_id  BIGINT          NOT NULL REFERENCES reservation(id),
     rating          INT             NOT NULL,
     comment         TEXT,
-    owner_response  TEXT,
-    UNIQUE (customer_id, reservation_id)
+    owner_response  TEXT
+--     UNIQUE (customer_id, reservation_id)
     );
+
+CREATE UNIQUE INDEX uidx_review
+ON review (customer_id, reservation_id)
+WHERE deleted = false;
 
 -- Favorite
 CREATE TABLE IF NOT EXISTS favorite (
@@ -150,9 +170,13 @@ CREATE TABLE IF NOT EXISTS favorite (
     updated_at      TIMESTAMP       NOT NULL DEFAULT NOW(),
     deleted         BOOLEAN         NOT NULL DEFAULT FALSE,
     user_id         BIGINT          NOT NULL REFERENCES rb_user(id),
-    restaurant_id   BIGINT          NOT NULL REFERENCES restaurant(id),
-    UNIQUE (user_id, restaurant_id)
+    restaurant_id   BIGINT          NOT NULL REFERENCES restaurant(id)
+--     UNIQUE (user_id, restaurant_id)
     );
+
+CREATE UNIQUE INDEX uidx_favorite
+ON favorite (user_id, restaurant_id)
+WHERE deleted = false;
 
 -- Restaurant staff
 CREATE TABLE IF NOT EXISTS restaurant_staff (
@@ -161,9 +185,13 @@ CREATE TABLE IF NOT EXISTS restaurant_staff (
     updated_at      TIMESTAMP       NOT NULL DEFAULT NOW(),
     deleted         BOOLEAN         NOT NULL DEFAULT FALSE,
     restaurant_id   BIGINT          NOT NULL REFERENCES restaurant(id),
-    user_id         BIGINT          NOT NULL REFERENCES rb_user(id),
-    UNIQUE (restaurant_id, user_id)
+    user_id         BIGINT          NOT NULL REFERENCES rb_user(id)
+--     UNIQUE (restaurant_id, user_id)
     );
+
+CREATE UNIQUE INDEX uidx_rest_staff
+ON restaurant_staff (restaurant_id, user_id)
+WHERE deleted = false;
 
 -- Indexes for common queries
 CREATE INDEX IF NOT EXISTS idx_restaurant_owner_id ON restaurant(owner_id);
