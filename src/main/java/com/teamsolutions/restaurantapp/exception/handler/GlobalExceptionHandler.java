@@ -6,7 +6,6 @@ import com.teamsolutions.restaurantapp.exception.ResourceNotFoundException;
 import com.teamsolutions.restaurantapp.exception.UnauthorizedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.MessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -19,7 +18,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**

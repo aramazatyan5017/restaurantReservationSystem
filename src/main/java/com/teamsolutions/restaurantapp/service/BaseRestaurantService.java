@@ -1,14 +1,9 @@
 package com.teamsolutions.restaurantapp.service;
 
-import com.teamsolutions.restaurantapp.domain.request.RegisterRequest;
-import com.teamsolutions.restaurantapp.domain.response.AuthResponse;
 import com.teamsolutions.restaurantapp.entity.Restaurant;
-import com.teamsolutions.restaurantapp.entity.User;
-import com.teamsolutions.restaurantapp.entity.enums.Role;
 import com.teamsolutions.restaurantapp.exception.BadRequestException;
 import com.teamsolutions.restaurantapp.exception.ResourceNotFoundException;
 import com.teamsolutions.restaurantapp.repository.RestaurantRepository;
-import com.teamsolutions.restaurantapp.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

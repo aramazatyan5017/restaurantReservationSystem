@@ -3,13 +3,10 @@ package com.teamsolutions.restaurantapp.entity;
 import com.teamsolutions.restaurantapp.entity.enums.RestaurantStatus;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 
-import java.util.ArrayList;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 @Entity
